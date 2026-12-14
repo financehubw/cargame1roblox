@@ -1,7 +1,7 @@
 # Roblox Car Racing Game
 
 ## Setup (Rojo)
-1. `rokit install` then `rojo serve` in this folder.
+1. Windows: `powershell -ExecutionPolicy Bypass -File .\setup.ps1` (installs Git, Rokit, Rojo, Studio plugin, then runs `rojo serve`).
 2. Studio: new **Baseplate** place, delete default `Baseplate` + `SpawnLocation`, Rojo plugin → **Connect**.
 3. Press **Play**. See `CLAUDE.md` for structure/rules.
 
