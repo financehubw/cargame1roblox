@@ -1,10 +1,9 @@
 # Roblox Car Racing Game
 
-## Setup (Roblox Studio)
-1. New place → **Baseplate**; delete the default `Baseplate` and `SpawnLocation`.
-2. ServerScriptService → Insert **Script** → paste `CarGame.server.lua`.
-3. StarterPlayer → StarterPlayerScripts → Insert **LocalScript** → paste `HUD.client.lua`.
-4. Press **Play**.
+## Setup (Rojo)
+1. `rokit install` then `rojo serve` in this folder.
+2. Studio: new **Baseplate** place, delete default `Baseplate` + `SpawnLocation`, Rojo plugin → **Connect**.
+3. Press **Play**. See `CLAUDE.md` for structure/rules.
 
 ## How to play
 - 4 glowing pads near spawn = 4 car types: **Sport** (fast), **Muscle** (grippy/torquey), **Truck** (heavy), **Kart** (nimble).
@@ -15,4 +14,4 @@
 - Winding 13-turn circuit with a jump ramp on the right straight.
 
 ## Tweak
-Top of `CarGame.server.lua`: `TOTAL_LAPS`, `NUM_BOTS`, `AUTO_START`, nitro values, `CAR_TYPES` stats, `WP` (track waypoints — edit to reshape the track; AI + checkpoints follow it).
+Top of `src/server/CarGame.server.luau`: `TOTAL_LAPS`, `NUM_BOTS`, `AUTO_START`, nitro values, `CAR_TYPES` stats, `WP` (track waypoints — edit to reshape the track; AI + checkpoints follow it).
