@@ -4,6 +4,8 @@
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
+function Check($step) { if ($LASTEXITCODE -ne 0) { Write-Host "[FAILED] $step (exit $LASTEXITCODE)" -ForegroundColor Red; $script:failed += $step } }
+$failed = @()
 function Have($cmd) { [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
 function RefreshPath {
     $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" +
@@ -37,14 +39,18 @@ if (-not (Have rokit)) {
 
 Write-Host "== Installing project tools (rokit.toml) ==" -ForegroundColor Cyan
 rokit install --no-trust-check
+Check "rokit install"
 RefreshPath
 rojo --version
 
 Write-Host "== Installing Rojo Studio plugin ==" -ForegroundColor Cyan
 rojo plugin install
+Check "rojo plugin install (install Roblox Studio, open it once, then rerun)"
 
 Write-Host ""
-Write-Host "Done. Manual steps:" -ForegroundColor Green
+if ($failed.Count -gt 0) { Write-Host "Finished with errors: $($failed -join '; ')" -ForegroundColor Red }
+else { Write-Host "Done." -ForegroundColor Green }
+Write-Host "Manual steps:" -ForegroundColor Green
 Write-Host " - Install Roblox Studio if needed: https://create.roblox.com"
 Write-Host " - (Optional) Blender: https://www.blender.org"
 Write-Host " - Restart Studio, open a Baseplate place, Plugins > Rojo > Connect"
